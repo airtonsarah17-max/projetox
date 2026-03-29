@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passagens Aéreas no Boleto | C3 Representações</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        .decolar-purple { background-color: #4b0082; }
+        .decolar-orange { background-color: #ff4d00; }
+        .input-focus:focus { border-color: #4b0082; ring: 2px; ring-color: #4b0082; outline: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="decolar-purple text-white shadow-lg p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl font-black tracking-tighter italic">C3 VIAGENS</span>
+            </div>
+            <div class="hidden md:block text-sm font-light">
+                Atendimento Especializado via WhatsApp
+            </div>
+        </div>
+    </header>
+
+    <section class="decolar-purple pb-20 pt-10 px-4 text-center text-white">
+        <h1 class="text-3xl md:text-4xl font-bold mb-2">Viaje agora, pague no boleto!</h1>
+        <p class="text-purple-100 opacity-90">Sem consulta ao SPC/Serasa. Parcelamento em até 12x sem cartão.</p>
+    </section>
+
+    <main class="container mx-auto -mt-12 px-4 mb-20">
+        <form id="formViagem" class="bg-white shadow-2xl rounded-xl p-6 md:p-10 max-w-4xl mx-auto border-t-8 border-orange-500">
+            
+            <div class="mb-10">
+                <h2 class="text-xl font-bold text-gray-700 border-b pb-2 mb-6 flex items-center gap-2">
+                    ✈️ Dados do Voo
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Modalidade</label>
+                        <select name="modalidade" class="w-full border-b-2 border-gray-300 py-2 input-focus">
+                            <option>Ida e Volta</option>
+                            <option>Apenas Ida</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Origem</label>
+                        <input type="text" name="origem" placeholder="Cidade de saída" class="w-full border-b-2 border-gray-300 py-2 input-focus" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Destino</label>
+                        <input type="text" name="destino" placeholder="Cidade de destino" class="w-full border-b-2 border-gray-300 py-2 input-focus" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Data de Ida</label>
+                        <input type="date" name="dataIda" class="w-full border-b-2 border-gray-300 py-2 input-focus" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Data de Volta (Opcional)</label>
+                        <input type="date" name="dataVolta" class="w-full border-b-2 border-gray-300 py-2 input-focus">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Opção de Bagagem</label>
+                        <select name="bagagem" class="w-full border-b-2 border-gray-300 py-2 input-focus">
+                            <option value="Light">Tarifa Light (Sem despacho)</option>
+                            <option value="Standard">Tarifa Standard (1 Mala 23kg)</option>
+                            <option value="Premium">Premium Economy</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-10 bg-gray-50 p-6 rounded-lg">
+                <h2 class="text-xl font-bold text-gray-700 border-b pb-2 mb-6 flex items-center gap-2">
+                    👤 Quem vai viajar?
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Nome Completo</label>
+                        <input type="text" name="nome" placeholder="Como no documento" class="w-full border-b-2 border-gray-200 py-2 input-focus bg-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">CPF</label>
+                        <input type="text" name="cpf" placeholder="000.000.000-00" class="w-full border-b-2 border-gray-200 py-2 input-focus bg-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">Data de Nascimento</label>
+                        <input type="date" name="nascimento" class="w-full border-b-2 border-gray-200 py-2 input-focus bg-transparent" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase">WhatsApp (com DDD)</label>
+                        <input type="tel" name="whatsapp" placeholder="(85) 99999-9999" class="w-full border-b-2 border-gray-200 py-2 input-focus bg-transparent" required>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-gray-500 uppercase">E-mail</label>
+                        <input type="email" name="email" placeholder="Para receber o comprovante" class="w-full border-b-2 border-gray-200 py-2 input-focus bg-transparent" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <p class="text-xs text-gray-500 mb-4 italic">Ao clicar, nossa equipe reservará o voo e enviará o link do boleto em até 1 hora no seu WhatsApp.</p>
+                <button type="submit" id="btnEnviar" class="decolar-orange text-white w-full md:w-80 py-4 rounded-full font-bold text-xl shadow-lg hover:scale-105 transition-transform">
+                    CONFIRMAR RESERVA
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="text-center py-10 text-gray-400 text-sm">
+        &copy; 2024 C3 Representações e Viagens. Todos os direitos reservados.
+    </footer>
+
+    <script>
+        // SUA URL DO GOOGLE SCRIPT (DEPLOY ATIVO)
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby7DOXZBP_PilawTyWWX8EHbRTYOZXSkM_CLV7nVsoyaXE6hk6pxaCzTXStuT1njG7g/exec";
+
+        document.getElementById('formViagem').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnEnviar');
+            
+            // Feedback Visual
+            btn.innerText = "RESERVANDO...";
+            btn.classList.replace('decolar-orange', 'bg-gray-400');
+            btn.disabled = true;
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            // Envio para o Google Apps Script
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Mantido no-cors para evitar erro de redirecionamento
+                body: JSON.stringify(data),
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(() => {
+                alert("SUCESSO! Sua reserva foi enviada para análise.\n\nFique atento ao seu WhatsApp, enviaremos os detalhes por lá.");
+                window.location.reload();
+            })
+            .catch(err => {
+                alert("Houve um erro técnico. Por favor, tente novamente ou fale conosco via WhatsApp.");
+                console.error(err);
+                btn.innerText = "TENTAR NOVAMENTE";
+                btn.classList.replace('bg-gray-400', 'decolar-orange');
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
